@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raghav · Corporate Finance</title>
+<meta name="claude:search" content="An interactive personal portfolio for a corporate finance and investment banking candidate, presented like a stock listing. Visitors scrub a career share-price chart, tilt and flip glass deal toys, browse experience as tabs, filter projects and play a Morse code telegraph. Dark terminal-night hero with Bordeaux accents and Bodoni type, then clean white editorial sections, like a pitch book crossed with a trading screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an occasion with a wink: a talent listed like a stock, presented with private-bank polish
+   IDEA a trading screen and a pitch book at once: ticker tape, share-price chart, deal toys, research notes
+   PICTURE the career share-price chart, full width, scrubbable, with timeframe buttons and a live readout
+   COLOUR night ink #0c0e11 hero and bands, pure white pages, Bordeaux #7a1f35 (rose #e2647f at night), ivory text
+   TYPE Bodoni Moda display and figures, Hanken Grotesk text with tabular numbers
+   LAYOUT ticker, nav, then name and price header over the full-width chart; phone stacks name, chart, readout */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#14161a,#efebe6);--soft:light-dark(#454a52,#c4beb8);--mute:light-dark(#6b7078,#9a948e);--surf:light-dark(#f5f2ee,#1a1b1e);--line:color-mix(in srgb,var(--ink) 13%,transparent);--acc:light-dark(#7a1f35,#e2647f);--night:#0c0e11;--n2:#15181d;--ivory:#efe9e2;--rose:#e2647f;--up:#5fc08f;--ease:cubic-bezier(.2,.7,.2,1);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.05;margin:0}
+p{margin:0}a{color:inherit;text-decoration:none}ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding-block:clamp(64px,9vw,120px)}
+.kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:14px}
+h2{font-size:clamp(34px,4.4vw,54px);text-wrap:balance;max-width:18ch}
+.lede{color:var(--soft);max-width:52ch;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:18px 40px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.num{font-variant-numeric:tabular-nums}
+.sg{font-family:var(--sans);font-weight:500;font-size:.82em;margin-right:.04em}
+/* ticker */
+.tape{background:#000;color:#cfc8c1;font-size:14px;overflow:hidden;white-space:nowrap;border-bottom:1px solid #222}
+.tape .run{display:inline-flex;gap:38px;padding:9px 0;animation:tape 46s linear infinite}
+.tape:hover .run{animation-play-state:paused}
+.tape b{color:#fff;font-weight:600;margin-right:6px}
+.up{color:var(--up)}.dn{color:#ff8f8f}
+@keyframes tape{to{transform:translateX(-50%)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(10px);color:var(--ivory);border-bottom:1px solid #23262c}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{font:600 24px var(--serif);margin-right:auto}
+.logo i{color:var(--rose);font-style:normal}
+.links{display:flex;gap:4px}
+.links a{padding:10px 12px;font-size:15px;color:#bfb8b1;border-radius:6px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:#fff;background:#1d2026}
+.hire{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:var(--rose);color:#16070c;font-weight:700;font-size:15px;transition:transform .2s var(--ease)}
+.hire:hover{transform:translateY(-2px)}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#16070c;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#3a0f1d 0%,transparent 60%),var(--night);color:var(--ivory);padding:clamp(36px,5vw,64px) 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.htop{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.listing{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:#a9a29b;margin-bottom:14px}
+.pill{border:1px solid #3a3d44;border-radius:999px;padding:3px 12px;color:#e9e2db}
+.hero h1{font-size:clamp(64px,10vw,140px);line-height:.92;letter-spacing:-.03em}
+.hero h1 i{color:var(--rose);font-style:normal}
+.tag{font:italic 500 clamp(22px,2.4vw,30px)/1.25 var(--serif);color:#e9e2db;margin-top:16px;max-width:26ch}
+.quote{border-left:1px solid #33363c;padding-left:clamp(18px,3vw,36px)}
+.qlab{font-size:14px;color:#a9a29b}
+.qval{font:500 clamp(52px,6vw,80px)/1 var(--serif);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.qchg{font-size:18px;font-weight:600}
+.qdate{font-size:14px;color:#a9a29b;margin-top:4px}
+.mcard{margin-top:18px;background:#14171c;border:1px solid #2a2d33;border-radius:14px;padding:16px 18px;min-height:132px;transition:border-color .3s}
+.mcard small{font-size:13px;color:#a9a29b}
+.mcard b{display:block;font:500 22px/1.2 var(--serif);margin:4px 0 6px;color:#fff}
+.mcard p{font-size:15px;color:#cfc8c1;line-height:1.45}
+.ctrl{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3vw,40px)}
+.tf{display:flex;gap:4px;background:#14171c;border:1px solid #2a2d33;border-radius:999px;padding:4px}
+.tf button{min-height:38px;min-width:52px;padding:0 14px;border:0;border-radius:999px;background:none;color:#bfb8b1;font-weight:600;font-size:14px;cursor:pointer;transition:background .25s,color .25s}
+.tf button[aria-pressed=true]{background:var(--ivory);color:#0c0e11}
+.hint{font-size:14px;color:#8d867f}
+.fig{position:relative;height:clamp(300px,38vw,460px);margin-top:10px;touch-action:pan-y;cursor:crosshair}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:var(--sans)}
+/* consensus strip */
+.cons{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));border-top:1px solid #262930;margin-top:8px}
+.cons>div{padding:22px 18px 26px 0}
+.cons>div+div{padding-left:18px;border-left:1px solid #262930}
+.cons small{display:block;font-size:13px;color:#a9a29b;margin-bottom:6px}
+.cons .big{font:500 clamp(34px,3.4vw,46px)/1 var(--serif);color:#fff;white-space:nowrap}
+.cons .big em{font-style:normal;color:var(--rose)}
+.cons p{font-size:14px;color:#bfb8b1;margin-top:8px;line-height:1.4}
+.gauge{display:flex;gap:4px;margin-top:12px}
+.gauge i{flex:1;height:6px;border-radius:3px;background:#2a2d33}
+.gauge i.on{background:var(--rose)}
+.glab{display:flex;justify-content:space-between;font-size:12px;color:#8d867f;margin-top:6px}
+/* pitch */
+.fill{font:500 clamp(30px,1rem + 3.2vw,58px)/1.14 var(--serif);letter-spacing:-.015em;max-width:25ch}
+.fill .w{color:transparent;background:linear-gradient(90deg,var(--ink) 50%,color-mix(in srgb,var(--ink) 16%,var(--bg)) 50%) calc((1 - var(--wp,0)) * 100%) 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(36px,4vw,56px)}
+.three div{border-top:1px solid var(--ink);padding-top:18px}
+.three b{display:block;font:500 24px var(--serif);margin-bottom:6px}
+.three p{color:var(--soft);font-size:16px}
+/* deal toys */
+.toys{background:var(--surf)}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,26px);perspective:1200px}
+.toy{position:relative;border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.cube{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s var(--ease);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)))}
+.toy.flip .cube{--flip:180deg}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 12px;overflow:hidden}
+.front{background:linear-gradient(150deg,#ffffffd9,#dfe6ecb3 40%,#c7d2dbb3 60%,#ffffffcc);border:1px solid #ffffff;box-shadow:inset 0 0 0 6px #ffffff55,inset 0 -30px 40px #8aa0b222,0 20px 30px -18px #0c0e1166;color:#14161a}
+.front::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at var(--gx,30%) var(--gy,20%),#ffffffcc,transparent 60%);mix-blend-mode:soft-light;pointer-events:none}
+.emb{width:54px;height:54px}
+.front .k{font-size:12px;font-weight:600;color:#5d6670}
+.front .who{font:500 21px/1.1 var(--serif)}
+.front .v{font:500 30px/1 var(--serif);color:#7a1f35;white-space:nowrap}
+.back{transform:rotateY(180deg);background:var(--night);color:var(--ivory);border:1px solid #2a2d33;text-align:left;align-items:flex-start;justify-content:flex-start;font-size:14px;line-height:1.45}
+.back b{font:500 19px/1.15 var(--serif);color:#fff}
+.back span{color:#cfc8c1}
+.base{height:16px;margin:8px 6% 0;border-radius:3px;background:linear-gradient(#2a2d33,#0c0e11);box-shadow:0 10px 18px -8px #0008}
+.toy .cap{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+/* experience tabs */
+.xp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tabs{display:grid;border-top:1px solid var(--line)}
+.tabs button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;padding:16px 14px 16px 18px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;position:relative;transition:background .25s}
+.tabs button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--acc);transform:scaleY(0);transition:transform .35s var(--ease)}
+.tabs button[aria-selected=true]{background:var(--surf)}
+.tabs button[aria-selected=true]::before{transform:scaleY(1)}
+.tabs b{font:500 21px/1.2 var(--serif)}
+.tabs span{font-size:14px;color:var(--mute);white-space:nowrap}
+.tabs em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--soft)}
+.panel{animation:pin .55s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.panel h3{font-size:clamp(30px,3vw,42px)}
+.prole{color:var(--acc);font-weight:600;margin:8px 0 6px}
+.pmeta{font-size:15px;color:var(--mute);margin-bottom:18px}
+.pintro{color:var(--soft);margin-bottom:16px;max-width:64ch}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.kpis div{background:var(--surf);border-radius:12px;padding:12px 16px;min-width:140px}
+.kpis b{display:block;font:500 30px/1 var(--serif);color:var(--acc);white-space:nowrap}
+.kpis span{font-size:14px;color:var(--soft)}
+.panel ul{display:grid;gap:10px;max-width:70ch}
+.panel li{position:relative;padding-left:26px;color:var(--soft)}
+.panel li::before{content:"";position:absolute;left:0;top:.78em;width:14px;border-top:1.5px solid var(--acc)}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:600;color:var(--soft);transition:all .25s var(--ease)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pc{position:relative;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s,border-color .35s;overflow:hidden}
+.pc:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 40px -24px #0c0e1155}
+.pc.hide{display:none}
+.pc small{font-size:13px;font-weight:600;color:var(--acc)}
+.pc h3{font-size:24px;line-height:1.15;margin:8px 0 10px;padding-right:28px}
+.pc p{font-size:16px;color:var(--soft)}
+.pc .stamp{position:absolute;right:16px;top:16px;font:500 16px var(--serif);color:var(--mute)}
+.pc.wide{grid-column:span 2}
+.pc.feat{grid-column:span 2;background:var(--night);color:var(--ivory);border-color:var(--night)}
+.pc.feat p{color:#cfc8c1}.pc.feat small{color:var(--rose)}.pc.feat .stamp{color:#8d867f}
+/* credentials */
+.cred{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl div{position:relative;padding:0 0 26px}
+.tl div::before{content:"";position:absolute;left:-28px;top:7px;width:13px;height:13px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
+.tl div:first-child::before{background:var(--acc)}
+.tl span{font-size:14px;color:var(--mute)}
+.tl b{display:block;font:500 22px/1.2 var(--serif);margin:2px 0 4px}
+.tl p{font-size:16px;color:var(--soft)}
+.sub{font-size:26px;margin:0 0 16px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.certs span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:var(--bg);transition:background .2s,color .2s}
+.certs span:hover{background:var(--ink);color:var(--bg)}
+.certs em{font-style:normal;color:var(--mute);margin-left:6px}
+.certs span:hover em{color:inherit;opacity:.7}
+.lang>div{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.lang span{font-size:14px;color:var(--mute);white-space:nowrap}
+.mtr{height:6px;border-radius:3px;background:var(--surf);overflow:hidden}
+.mtr i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width 1.3s var(--ease)}
+.lang.in .mtr i{width:var(--v)}
+.awards{display:grid;gap:10px;margin-top:20px}
+.awards div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surf)}
+.awards b{font:500 19px var(--serif)}
+.awards span{font-size:14px;color:var(--mute);margin-left:auto;text-align:right}
+.medal{flex:none;width:34px;height:34px}
+/* beyond */
+.beyond{background:var(--night);color:var(--ivory)}
+.beyond .kick{color:var(--rose)}
+.beyond .lede{color:#bfb8b1}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.bgrid>.tile{display:flex;flex-direction:column}
+.bgrid>.tile .alt{flex:1;min-height:300px}
+.tile{background:var(--n2);border:1px solid #262930;border-radius:18px;padding:clamp(20px,2.4vw,30px)}
+.tile h3{font-size:28px;margin-bottom:6px}
+.tile p{color:#bfb8b1;font-size:16px}
+.alt{position:relative;height:300px;margin-top:14px}
+.alt svg{position:absolute;inset:0;width:100%;height:100%}
+.alt text{font-family:var(--sans)}
+.stack{display:grid;gap:clamp(18px,2vw,24px)}
+.lamp{display:flex;align-items:center;gap:14px;margin:16px 0 10px}
+.bulb{flex:none;width:22px;height:22px;border-radius:50%;background:#2a2d33;transition:background .05s,box-shadow .05s}
+.bulb.on{background:var(--rose);box-shadow:0 0 22px 6px #e2647f88}
+.code{font:600 17px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;overflow-wrap:anywhere;color:#e9e2db}
+.code i{font-style:normal;color:var(--rose)}
+.out{font:italic 500 28px/1.2 var(--serif);color:#fff;min-height:1.3em;margin:8px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:600;font-size:15px;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--rose);border-color:var(--rose);color:#16070c}
+.leadl li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #262930;font-size:16px}
+.leadl li span{color:#8d867f;font-size:14px;text-align:right}
+/* contact */
+.order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.order h2{font-size:clamp(44px,6.4vw,86px);max-width:12ch}
+.order h2 em{color:var(--acc)}
+.ticket{border:1px solid var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,30px);background:var(--bg);box-shadow:10px 10px 0 var(--acc)}
+.ticket h3{font-size:26px;margin-bottom:14px}
+.ticket .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.ticket .row span{font-size:14px;color:var(--mute);min-width:5.5em}
+.ticket .row b,.ticket .row a{font-weight:600;overflow-wrap:anywhere;margin-right:auto}
+.ticket .row button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);cursor:pointer;font-size:14px;font-weight:600}
+.ticket .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ticket .go .btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+footer{background:var(--night);color:#a9a29b;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+/* reveal */
+@media (prefers-reduced-motion:no-preference){
+[data-r]{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r=st]{opacity:1;transform:none}
+[data-r=st]>*{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-r=st].in>*{opacity:1;transform:none}
+[data-r=st].in>:nth-child(2){transition-delay:.08s}[data-r=st].in>:nth-child(3){transition-delay:.16s}[data-r=st].in>:nth-child(4){transition-delay:.24s}[data-r=st].in>:nth-child(5){transition-delay:.32s}[data-r=st].in>:nth-child(6){transition-delay:.4s}[data-r=st].in>:nth-child(7){transition-delay:.48s}
+}
+@media (prefers-reduced-motion:reduce){.tape .run{animation:none}.dotlive{animation:none}.fill .w{color:var(--ink);background:none}.mtr i{width:var(--v)}.cube{transition:none}}
+@media (max-width:1000px){.links{display:none}.htop{grid-template-columns:minmax(0,1fr)}.quote{border-left:0;padding-left:0;border-top:1px solid #33363c;padding-top:18px}.cons{grid-template-columns:repeat(2,minmax(0,1fr))}.cons>div:first-child{grid-column:1/-1;border-bottom:1px solid #262930}.cons>div:nth-child(2),.cons>div:nth-child(4){padding-left:0;border-left:0}.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xp,.cred,.bgrid,.order{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media (max-width:640px){.pc.wide{grid-column:auto}.toy:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.three{grid-template-columns:minmax(0,1fr)}.pc.feat{grid-column:auto}.hint{display:none}.lang>div{grid-template-columns:5.5em minmax(0,1fr)}.lang span{grid-column:1/-1;margin-top:-6px}.hire{padding:0 14px}.tf button{min-width:44px;padding:0 10px}}
+</style>
+</head>
+<body>
+
+<div class="tape" aria-label="Highlights ticker"><div class="run" id="run">
+  <span><b>SEED</b>$30K raised <span class="up">▲</span></span>
+  <span><b>PRADA</b>BUY, +69% upside <span class="up">▲</span></span>
+  <span><b>FERRARI</b>target ~€432 <span class="up">▲</span></span>
+  <span><b>PROD. COSTS</b>−25% <span class="dn">▼</span></span>
+  <span><b>PROFIT</b>+7% from bid model <span class="up">▲</span></span>
+  <span><b>CLIENT TAX</b>−12% projected <span class="dn">▼</span></span>
+  <span><b>FINSIMCO</b>IB simulation winner <span class="up">▲</span></span>
+  <span><b>PEAKS</b>3 above 4,500 m <span class="up">▲</span></span>
+  <span><b>LANGUAGES</b>4 spoken <span class="up">▲</span></span>
+</div></div>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">Raghav<i>.</i></a>
+  <div class="links"><a href="#pitch">Pitch</a><a href="#toys">Deal toys</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#beyond">Beyond</a></div>
+  <a class="hire" href="#contact"><span class="dotlive"></span>Open to offers</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="htop">
+    <div>
+      <div class="listing"><span class="pill">RGHV</span><span>Listed in Paris &amp; Luxembourg</span><span>Sector: Corporate finance &amp; IB</span></div>
+      <h1>Raghav<i>.</i></h1>
+      <p class="tag">A scientist turned deal-maker who sees both the numbers and the story behind them.</p>
+    </div>
+    <div class="quote">
+      <div class="qlab">Career index (2015 = 10, illustrative)</div>
+      <div class="qval" id="qval">96.0</div>
+      <div class="qchg up" id="qchg">▲ +860% since 2015</div>
+      <div class="qdate" id="qdate">Today</div>
+      <div class="mcard" id="mcard" aria-live="polite"><small id="mwhen">May 2026 · Luxembourg</small><b id="mtitle">ING Luxembourg</b><p id="mtext">Corporate &amp; Institutional Banking, supporting Front Office on client onboarding.</p></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <div class="tf" role="group" aria-label="Timeframe"><button type="button" data-tf="1" aria-pressed="false">1Y</button><button type="button" data-tf="3" aria-pressed="false">3Y</button><button type="button" data-tf="5" aria-pressed="false">5Y</button><button type="button" data-tf="0" aria-pressed="true">Max</button></div>
+    <span class="hint">Hover or drag across the chart to trace my path</span>
+  </div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Career chart rising from a life sciences degree in 2015 to ING Luxembourg in 2026"></svg></div>
+  <div class="cons" data-r="st" id="cons">
+    <div><small>Analyst consensus</small><div class="big"><em>Strong buy</em></div><div class="gauge"><i></i><i></i><i></i><i class="on"></i><i class="on"></i></div><div class="glab"><span>Sell</span><span>Hold</span><span>Buy</span></div></div>
+    <div><small>Capital raised</small><div class="big num" data-to="30" data-pre="$" data-suf="K">$30K</div><p>Seed round on my 12-month runway model</p></div>
+    <div><small>Equity call</small><div class="big num" data-to="69" data-pre="+" data-suf="%"><span class="sg">+</span>69%</div><p>Upside in my BUY note on Prada</p></div>
+    <div><small>Portfolios modelled</small><div class="big num" data-to="20" data-suf="+">20<span class="sg">+</span></div><p>~12% lower projected client tax</p></div>
+    <div><small>Cost taken out</small><div class="big num" data-to="25" data-pre="−" data-suf="%"><span class="sg">−</span>25%</div><p>Production costs, 3 manufacturers</p></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="pitch"><div class="wrap">
+  <p class="kick">The pitch</p>
+  <p class="fill" id="fill">I help businesses make smarter, bolder decisions with their capital. I started in a lab, built a start-up’s finances, and now work in corporate banking at ING, so I read a company the way a scientist reads an experiment.</p>
+  <div class="three" data-r="st">
+    <div><b>Science first</b><p>BSc (Hons) and MSc in life sciences in India, with research on biofuel viability and a pilot-scale venture.</p></div>
+    <div><b>Then the business</b><p>Two-plus years of finance and strategy in luxury manufacturing and a funded board-game start-up.</p></div>
+    <div><b>Now the deal side</b><p>ING Corporate &amp; Institutional Banking, NEOMA MSc in Corporate Finance &amp; IB, CIIA Level 1.</p></div>
+  </div>
+</div></section>
+
+<section class="band toys" id="toys"><div class="wrap">
+  <div class="head"><div><p class="kick">Deal toys</p><h2>Every closed deal gets a trophy</h2></div><p class="lede">Bankers mark each closed deal with a glass block called a deal toy. These are mine. Tilt them with your cursor, and click one to see the story behind it.</p></div>
+  <div class="shelf" id="shelf"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><div><p class="kick">Experience</p><h2>Five desks, four industries, one thread</h2></div><p class="lede">Choose a role to open its report.</p></div>
+  <div class="xp">
+    <div class="tabs" role="tablist" aria-label="Roles" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<section class="band toys" id="projects"><div class="wrap">
+  <div class="head"><div><p class="kick">Research desk</p><h2>Models, code and research notes</h2></div>
+    <div class="filters" role="group" aria-label="Filter projects" id="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="val" aria-pressed="false">Valuation</button><button type="button" data-f="code" aria-pressed="false">Python</button><button type="button" data-f="res" aria-pressed="false">Research</button></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="credentials"><div class="wrap">
+  <div class="head"><div><p class="kick">Credentials</p><h2>The fundamentals behind the call</h2></div></div>
+  <div class="cred">
+    <div>
+      <h3 class="sub">Education</h3>
+      <div class="tl" data-r="st">
+        <div><span>2025 – 2026 · France</span><b>NEOMA Business School</b><p>MSc International Finance, Corporate Finance &amp; Investment Banking. Dissertation on how companies protect themselves in a crisis.</p></div>
+        <div><span>2024 – 2025 · France</span><b>NEOMA Business School</b><p>Programme Grande École</p></div>
+        <div><span>2019 – 2021 · India</span><b>Maharshi Dayanand University</b><p>Master of Science, first division. Dissertation on biofuel market viability.</p></div>
+        <div><span>2015 – 2018 · India</span><b>Lovely Professional University</b><p>BSc (Hons), CGPA 8.01 / 10</p></div>
+      </div>
+      <h3 class="sub" style="margin-top:20px">Recognition</h3>
+      <div class="awards" data-r="st">
+        <div><svg class="medal" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--acc)"/><path d="M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3 11.8 24l1-5.8-4.3-4.1 5.9-.8z" fill="var(--bg)"/></svg><b>Winner, investment banking simulation</b><span>FINSIMCO</span></div>
+        <div><svg class="medal" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--acc)"/><path d="M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3 11.8 24l1-5.8-4.3-4.1 5.9-.8z" fill="var(--bg)"/></svg><b>Winner, business strategy game</b><span>Marketplace</span></div>
+        <div><svg class="medal" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--acc)"/><path d="M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3 11.8 24l1-5.8-4.3-4.1 5.9-.8z" fill="var(--bg)"/></svg><b>National award, drawing and colouring</b><span>Painting</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub">Certifications</h3>
+      <div class="certs">
+        <span>CIIA Level 1<em>candidate</em></span><span>Foundations in Financial Modeling<em>FMI</em></span><span>Accounting &amp; Excel<em>Wall Street Prep</em></span><span>Complete Financial Analyst<em>Udemy</em></span><span>Finance Fundamentals<em>Bloomberg</em></span><span>Market Concepts<em>Bloomberg</em></span><span>Spreadsheet Analysis<em>Bloomberg</em></span>
+      </div>
+      <h3 class="sub">Toolkit</h3>
+      <div class="certs">
+        <span>DCF &amp; comparables</span><span>Three-statement models</span><span>EV-to-equity bridge</span><span>Scenario &amp; sensitivity</span><span>Excel &amp; VBA</span><span>Python · pandas · Streamlit</span><span>Bloomberg Terminal</span><span>S&amp;P Capital IQ</span><span>Power BI &amp; PowerPoint</span>
+      </div>
+      <h3 class="sub">Languages</h3>
+      <div class="lang" id="lang">
+        <div><b>English</b><div class="mtr"><i style="--v:100%"></i></div><span>Native</span></div>
+        <div><b>Hindi</b><div class="mtr"><i style="--v:100%"></i></div><span>Native</span></div>
+        <div><b>French</b><div class="mtr"><i style="--v:70%"></i></div><span>Professional working</span></div>
+        <div><b>Punjabi</b><div class="mtr"><i style="--v:55%"></i></div><span>Intermediate</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band beyond" id="beyond"><div class="wrap">
+  <div class="head"><div><p class="kick">Beyond the desk</p><h2>Altitude, ink and code</h2></div><p class="lede">What I do when the models are closed, and the communities I help run.</p></div>
+  <div class="bgrid">
+    <div class="tile" data-r>
+      <h3>Mountaineering</h3>
+      <p>Three peaks above 4,500 m so far. My start-up job was funding a board game about climbing Everest, so the scale below felt right.</p>
+      <div class="alt"><svg id="alt" role="img" aria-label="Peaks drawn to scale: my climbs above 4,500 metres, Mont Blanc at 4,806 metres and Everest at 8,849 metres"></svg></div>
+    </div>
+    <div class="stack">
+      <div class="tile" data-r>
+        <h3>The telegraph</h3>
+        <p>I’m learning Morse code. Press transmit to hear a message for you.</p>
+        <div class="lamp"><span class="bulb" id="bulb"></span><span class="code" id="code"></span></div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <button class="btn solid" id="tx" type="button">Transmit ▸</button>
+      </div>
+      <div class="tile" data-r>
+        <h3>Leadership</h3>
+        <ul class="leadl">
+          <li>Founder, Rouen Language Group<span>Expats in France</span></li>
+          <li>Digital &amp; Tech Ambassador · Class Rep<span>NEOMA</span></li>
+          <li>Associate, alumni network (NATS)<span>NEOMA</span></li>
+          <li>Placement Coordinator<span>MD University</span></li>
+          <li>TEDx member and speaker · Cultural Coordinator<span>LPU</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap order">
+  <div data-r>
+    <p class="kick">Ready to execute</p>
+    <h2>Add me to your <em>deal team.</em></h2>
+    <p class="lede">Open to Investment Banking, M&amp;A and Corporate Finance roles in France, Luxembourg and across Europe. Always happy to talk markets, models and mountains.</p>
+  </div>
+  <div class="ticket" data-r>
+    <h3>Order ticket · RGHV</h3>
+    <div class="row"><span>Email</span><b>raghav.24@neoma-bs.com</b><button type="button" data-copy="raghav.24@neoma-bs.com">Copy</button></div>
+    <div class="row"><span>Phone</span><b>+33 7 49 09 21 65</b><button type="button" data-copy="+33749092165">Copy</button></div>
+    <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/raghav-corpfinance" target="_blank" rel="noopener">in/raghav-corpfinance ↗</a></div>
+    <div class="row"><span>Based</span><b>Paris · Luxembourg</b></div>
+    <div class="go"><a class="btn solid" href="https://www.linkedin.com/in/raghav-corpfinance" target="_blank" rel="noopener">Message on LinkedIn</a><a class="btn" href="mailto:raghav.24@neoma-bs.com">Send an email</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Raghav · Corporate Finance &amp; Investment Banking</span><span>The career index is illustrative; every date and figure is real.</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sg=t=>t.replace(/([+−])/g,'<span class="sg">$1</span>');
+
+/* ticker loop */
+const run=$('#run');run.innerHTML+=run.innerHTML;
+
+/* ---------- career chart ---------- */
+const M=[
+ {t:2015.0,v:10,w:"2015 · Punjab, India",h:"BSc (Hons), life sciences",p:"Lovely Professional University. A pilot-scale vermicompost venture and a TEDx stage."},
+ {t:2017.45,v:15,w:"Jun 2017 · Kasauli, India",h:"Intern, Central Research Institute",p:"Vaccines and biologics: how GMP, inputs and labour drive unit economics."},
+ {t:2019.0,v:21,w:"2019 · Rohtak, India",h:"MSc, Maharshi Dayanand University",p:"First division, with a dissertation on biofuel market viability."},
+ {t:2021.6,v:37,w:"Aug 2021 · India",h:"Assistant Manager, Bimal Enterprises",p:"Bid model: +7% profit, 11% cost savings. Led a 12-person team."},
+ {t:2023.25,v:54,w:"Apr 2023 · India",h:"Strategy & Finance Lead, Everest Conquest",p:"Built the runway model behind a $30K seed raise; cut production costs 25%."},
+ {t:2024.35,v:65,w:"May 2024 · France",h:"NEOMA Programme Grande École",p:"The move to France. Wins in the FINSIMCO and Marketplace simulations."},
+ {t:2025.35,v:74,w:"May 2025 · India",h:"Summer Analyst, Konark Finserv",p:"Models for 20+ client portfolios, ~12% lower projected tax."},
+ {t:2025.75,v:81,w:"Oct 2025 · France",h:"MSc International Finance, NEOMA",p:"Corporate Finance & IB track. Ferrari DCF, Prada BUY note, CIIA Level 1."},
+ {t:2026.35,v:96,w:"May 2026 · Luxembourg",h:"ING Luxembourg",p:"Corporate & Institutional Banking, supporting Front Office on client onboarding."}
+];
+const END=2026.93;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const S=[];
+for(let t=2014.75;t<=END+1e-6;t+=1/24){
+  let lvl=8;for(const m of M)if(t>=m.t)lvl=m.v;
+  const prev=S.length?S[S.length-1].b:lvl;
+  const b=prev+(lvl-prev)*0.55;
+  S.push({t,b,v:Math.max(4,b+(rnd()-.5)*2.4)});
+}
+S[S.length-1].v=96;
+const svg=$('#chart'),fig=$('#fig');
+let tf=0,cur=null,geo=null;
+const range=()=>tf?[END-tf,END]:[2014.75,END];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate=t=>{const y=Math.floor(t+1e-6),mo=Math.min(11,Math.floor((t-y)*12+1e-6));return MON[mo]+' '+y};
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const [a,b]=range(),pts=S.filter(p=>p.t>=a-1e-6&&p.t<=b+1e-6);
+  const lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));
+  const pad=(hi-lo)*0.12+2,y0=Math.max(0,lo-pad),y1=hi+pad;
+  const mL=4,mR=W<560?34:44,mT=16,mB=32;
+  const X=t=>mL+(t-a)/(b-a)*(W-mL-mR),Y=v=>mT+(1-(v-y0)/(y1-y0))*(H-mT-mB);
+  geo={X,Y,a,b,pts,W,H,mB,mR,mL};
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join('');
+  let g='';
+  const span=b-a,step=span>6?(W<560?2:1):span>2?(W<560?1:.5):.25;
+  for(let k=Math.ceil(a/step-1e-6);k*step<=b+1e-6;k++){const t=k*step,x=X(t);
+    g+=`<line x1="${x}" x2="${x}" y1="${mT}" y2="${H-mB}" stroke="#ffffff10"/><text x="${x}" y="${H-10}" fill="#8d867f" font-size="12" text-anchor="middle">${step>=1?Math.round(t):fmtDate(t)}</text>`}
+  for(let k=0;k<=3;k++){const v=y0+(y1-y0)*k/3,y=Y(v);g+=`<line x1="${mL}" x2="${W-mR}" y1="${y}" y2="${y}" stroke="#ffffff0d"/><text x="${W-mR+8}" y="${y+4}" fill="#8d867f" font-size="12">${v.toFixed(0)}</text>`}
+  const ms=M.filter(m=>m.t>=a&&m.t<=b).map(m=>{const p=pts.reduce((q,r)=>Math.abs(r.t-m.t)<Math.abs(q.t-m.t)?r:q);return `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="5" fill="#0c0e11" stroke="#efe9e2" stroke-width="2"/>`}).join('');
+  const L=pts[pts.length-1];
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2647f" stop-opacity=".45"/><stop offset="1" stop-color="#e2647f" stop-opacity="0"/></linearGradient></defs>${g}<path d="${line}L${X(L.t)},${H-mB}L${X(pts[0].t)},${H-mB}Z" fill="url(#ga)"/><path id="ln" d="${line}" fill="none" stroke="#e2647f" stroke-width="2.4" stroke-linejoin="round"/>${ms}<circle cx="${X(L.t)}" cy="${Y(L.v)}" r="12" fill="#e2647f" opacity=".25"><animate attributeName="r" values="7;16;7" dur="2s" repeatCount="indefinite"/></circle><circle cx="${X(L.t)}" cy="${Y(L.v)}" r="6" fill="#e2647f"/><g id="xh" opacity="0"><line id="xl" y1="${mT}" y2="${H-mB}" stroke="#efe9e2" stroke-dasharray="3 4"/><circle id="xc" r="7" fill="#e2647f" stroke="#0c0e11" stroke-width="3"/></g>`;
+  const ln=svg.querySelector('#ln');
+  if(!reduce){const len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)';ln.style.strokeDashoffset=0}
+  readout(cur);
+};
+const qval=$('#qval'),qchg=$('#qchg'),qdate=$('#qdate');
+const readout=p=>{
+  if(!geo)return;
+  const pts=geo.pts,q=p||pts[pts.length-1],first=pts[0];
+  qval.textContent=q.v.toFixed(1);
+  const base=tf?first.b:10,ch=(q.v/base-1)*100;
+  qchg.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(0)+'% '+(tf?'over '+tf+'Y':'since 2015');
+  qchg.className='qchg '+(ch>=0?'up':'dn');
+  qdate.textContent=p?fmtDate(q.t):'Today · '+fmtDate(END);
+  let m=M[0];for(const x of M)if(q.t>=x.t-1e-6)m=x;
+  $('#mwhen').textContent=m.w;$('#mtitle').textContent=m.h;$('#mtext').textContent=m.p;
+  const xh=svg.querySelector('#xh');
+  if(xh){xh.setAttribute('opacity',p?1:0);if(p){const x=geo.X(q.t),y=geo.Y(q.v),xl=svg.querySelector('#xl'),c=svg.querySelector('#xc');xl.setAttribute('x1',x);xl.setAttribute('x2',x);c.setAttribute('cx',x);c.setAttribute('cy',y)}}
+};
+const pick=e=>{
+  if(!geo)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left;
+  const t=geo.a+(x-geo.mL)/(geo.W-geo.mL-geo.mR)*(geo.b-geo.a);
+  cur=geo.pts.reduce((q,p)=>Math.abs(p.t-t)<Math.abs(q.t-t)?p:q);readout(cur);
+};
+fig.addEventListener('pointermove',pick);fig.addEventListener('pointerdown',pick);
+fig.addEventListener('pointerleave',()=>{cur=null;readout(null)});
+document.querySelectorAll('[data-tf]').forEach(btn=>btn.addEventListener('click',()=>{
+  tf=+btn.dataset.tf;cur=null;document.querySelectorAll('[data-tf]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw()}));
+let lw=0;const cro=new ResizeObserver(()=>{const w=svg.clientWidth;if(Math.abs(w-lw)>2){lw=w;draw()}});cro.observe(svg);
+
+/* ---------- word fill ---------- */
+const fill=$('#fill');
+fill.innerHTML=fill.textContent.trim().split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+const words=[...fill.querySelectorAll('.w')];
+
+/* ---------- nav highlight + fill ---------- */
+const links=[...document.querySelectorAll('.links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{
+  if(!reduce){const r=fill.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.4))),n=words.length;
+    words.forEach((w,i)=>w.style.setProperty('--wp',Math.min(1,Math.max(0,p*n-i)).toFixed(3)))}
+  let c=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)c=i});links.forEach((a,i)=>a.classList.toggle('on',i===c));
+};
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- deal toys ---------- */
+const emb={
+ ferrari:'<svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 42a22 22 0 0 1 44 0" fill="none" stroke="#14161a" stroke-width="4"/><line x1="30" y1="42" x2="44" y2="24" stroke="#7a1f35" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="42" r="4" fill="#14161a"/></svg>',
+ prada:'<svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><g fill="#8b929a"><rect x="8" y="34" width="8" height="16"/><rect x="20" y="28" width="8" height="22"/><rect x="32" y="31" width="8" height="19"/></g><rect x="44" y="12" width="8" height="38" fill="#7a1f35"/><line x1="4" y1="12" x2="56" y2="12" stroke="#14161a" stroke-dasharray="3 3"/></svg>',
+ seed:'<svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><path d="M6 52 30 10l24 42Z" fill="#14161a"/><path d="M30 10l-6 10 4-1 2 4 3-4 3 1Z" fill="#fff"/><path d="M12 50h8v-8h8v-8h8V20h-6" fill="none" stroke="#7a1f35" stroke-width="3"/></svg>',
+ sim:'<svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><path d="M18 8h24v10a12 12 0 0 1-24 0Z" fill="#7a1f35"/><path d="M18 12H10a8 8 0 0 0 8 10M42 12h8a8 8 0 0 1-8 10" fill="none" stroke="#14161a" stroke-width="3"/><rect x="26" y="30" width="8" height="10" fill="#14161a"/><rect x="18" y="40" width="24" height="8" fill="#14161a"/></svg>',
+ bid:'<svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="10" width="40" height="40" rx="3" fill="none" stroke="#14161a" stroke-width="3"/><path d="M10 22h40M10 34h40M24 10v40M37 10v40" stroke="#8b929a" stroke-width="2"/><rect x="37" y="34" width="13" height="16" fill="#7a1f35"/></svg>'
+};
+const toys=[
+ {e:'ferrari',k:'Valuation',who:'Ferrari N.V.',v:'~€432',cap:'Equity valuation',back:'<b>Blended target price</b><span>DCF with CAPM-based WACC and perpetuity growth, EV/EBITDA and P/E multiples, precedent transactions, and base, bull and bear cases.</span>'},
+ {e:'prada',k:'Equity research',who:'Prada Group',v:'BUY',cap:'Initiation note',back:'<b>BUY, 69% upside</b><span>Three-statement model, DCF with sensitivity tables, and a 15-page investment memo.</span>'},
+ {e:'seed',k:'Seed round',who:'Everest Conquest',v:'$30K',cap:'Capital raise',back:'<b>Funding Summit</b><span>Revenue model and 12-month runway for a board game about climbing Everest, pitched live to investors.</span>'},
+ {e:'bid',k:'Margin uplift',who:'Bimal Enterprises',v:'+7%',cap:'Bid model',back:'<b>+7% profit, 11% savings</b><span>A bid model weighing volume, transport, labour and price for government auctions.</span>'},
+ {e:'sim',k:'Competition',who:'FINSIMCO',v:'Winner',cap:'IB simulation',back:'<b>Two simulation wins</b><span>Winner of the FINSIMCO investment banking simulation and the Marketplace business strategy game.</span>'}
+];
+const shelf=$('#shelf');
+shelf.innerHTML=toys.map(t=>`<button class="toy" type="button" aria-label="${esc(t.who)}, ${esc(t.cap)}. Click to flip"><div class="cube"><div class="face front">${emb[t.e]}<span class="k">${t.k}</span><span class="who">${t.who}</span><span class="v">${sg(t.v)}</span></div><div class="face back">${t.back}</div></div><div class="base"></div><span class="cap">${t.cap}</span></button>`).join('');
+shelf.querySelectorAll('.toy').forEach(el=>{
+  const c=el.querySelector('.cube'),f=el.querySelector('.front');
+  el.addEventListener('click',()=>el.classList.toggle('flip'));
+  if(reduce)return;
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*18).toFixed(1)+'deg');c.style.transition='transform .12s linear';
+    f.style.setProperty('--gx',(x*100).toFixed(0)+'%');f.style.setProperty('--gy',(y*100).toFixed(0)+'%')});
+  el.addEventListener('pointerleave',()=>{c.style.transition='';c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
+});
+
+/* ---------- experience tabs ---------- */
+const jobs=[
+ {co:'ING Luxembourg',when:'May 2026 – now',where:'Luxembourg',role:'Corporate & Institutional Banking · CIB Client Onboarding',sum:'Front Office support',k:[['CIB','Global corporate & institutional clients']],pts:['Support Front Office activities within a multinational bank, across client-facing and operational processes in the global corporate and institutional banking market.']},
+ {co:'Konark Finserv',when:'May – Sep 2025',where:'India',role:'Summer Analyst · NBFC, wealth & financial advisory',sum:'Client modelling & research',k:[['20+','Client portfolios modelled'],['~12%','Lower projected tax']],pts:['Built Excel models for 20+ client portfolios, optimising retirement allocations and cutting projected tax liabilities by ~12% through scenario analysis.','Prepared client financial plans for retirement savings and tax optimisation.','Ran risk profiling and mapped investment objectives to suitable products.','Compiled NBFC sector research and competitive intelligence for client outreach.']},
+ {co:'Everest Conquest',when:'Apr 2023 – Sep 2024',where:'India',role:'Strategy & Finance Lead · board-game start-up',sum:'Seed raise & investor relations',intro:'Founded by a Mount Everest climber, the company makes Summit, a board game that teaches what it takes to climb Everest.',k:[['$30K','Seed capital raised'],['−25%','Production costs'],['16','Months leading operations']],pts:['Built the revenue model and 12-month cash runway behind the seed raise, with investor-ready budgets and scenarios.','Designed a dual-market Kickstarter strategy for the US and Europe with tiered pricing and stretch-goal modelling.','Led investor meetings, updating forecasts and runway live as feedback and milestones came in.','Set up financial controls, compliance documents and audit trails ready for due diligence.','Negotiated with 3 manufacturers to cut production costs by 25% on schedule.']},
+ {co:'Bimal Enterprises',when:'Aug 2021 – Mar 2023',where:'India',role:'Assistant Manager · luxury furniture & décor, with exports',sum:'Cost, pricing & procurement',k:[['+7%','Profit'],['−11%','Raw material costs'],['12','People led']],pts:['Built a bid profitability model across volume, transport, labour and price.','Led a team of designers and production staff on cost, pricing and timelines.','Negotiated export agreements with South African suppliers for luxury materials.','Represented the firm at government national auctions, buying below market price.']},
+ {co:'Central Research Institute',when:'Jun – Jul 2017',where:'Kasauli, India',role:'Intern · vaccines & biologics, Ministry of Health',sum:'Pharma economics',k:[['GMP','Regulated manufacturing']],pts:['Studied biologics unit economics: how inputs, labour and GMP compliance drive cost and pricing.','Mapped vaccine supply chains, cold-chain logistics and the R&D-to-market pipeline.']}
+];
+const tabs=$('#tabs'),panel=$('#panel');
+tabs.innerHTML=jobs.map((j,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i===0}" tabindex="${i?-1:0}"><b>${esc(j.co)}</b><span>${esc(j.when)}</span><em>${esc(j.sum)}</em></button>`).join('');
+const openJob=i=>{
+  const j=jobs[i];
+  tabs.querySelectorAll('[role=tab]').forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});
+  panel.setAttribute('aria-labelledby','tab'+i);
+  panel.innerHTML=`<div class="panel"><h3>${esc(j.co)}</h3><p class="prole">${esc(j.role)}</p><p class="pmeta">${esc(j.when)} · ${esc(j.where)}</p>${j.intro?`<p class="pintro">${esc(j.intro)}</p>`:''}<div class="kpis">${j.k.map(k=>`<div><b>${sg(esc(k[0]))}</b><span>${esc(k[1])}</span></div>`).join('')}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)openJob(+b.id.slice(3))});
+tabs.addEventListener('keydown',e=>{const i=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=i;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(i+1)%jobs.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(i-1+jobs.length)%jobs.length;else return;
+  e.preventDefault();openJob(n);tabs.children[n].focus()});
+openJob(0);
+
+/* ---------- projects ---------- */
+const projects=[
+ {c:'res',f:1,tag:'MSc dissertation · NEOMA',h:'How companies protect themselves in a crisis',p:'A comparative case study of Fortune 500 companies through 2008 and COVID-19: liquidity ratios, debt covenants and credit spreads, read alongside capital allocation decisions and risk frameworks.'},
+ {c:'val',tag:'Equity research',h:'Prada Group initiation note',p:'Three-statement model, DCF with sensitivity analysis and a 15-page memo. BUY, 69% upside.'},
+ {c:'val',tag:'Valuation',h:'Ferrari and Qingdao models',p:'DCF with CAPM-based WACC, trading multiples, precedent transactions and scenario tables. Ferrari target ~€432.'},
+ {c:'code',tag:'Python · Streamlit',h:'Watch Your Portfolio',p:'A dashboard with live market data by API, allocation views, performance attribution, return history and automated reports.'},
+ {c:'code',tag:'Python · behavioural finance',h:'Beauty Contest app',p:'A simulation of Keynes’s beauty contest, showing how market psychology shapes investment decisions.'},
+ {c:'res',tag:'MSc research · MDU',h:'Biofuel market and viability',p:'Commercial viability and market potential of biofuel production, joining lab science with financial feasibility.'},
+ {c:'res',tag:'Venture · LPU',h:'Pilot-scale vermicompost',p:'A cheaper microbe-mediated alternative to commercial compost, with process design, cost analysis, pricing and projections.'}
+];
+const grid=$('#grid');
+grid.innerHTML=projects.map((p,i)=>`<article class="pc${p.f?' feat':''}${i===projects.length-1?' wide':''}" data-c="${p.c}"><span class="stamp">${String(i+1).padStart(2,'0')}</span><small>${esc(p.tag)}</small><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></article>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  grid.querySelectorAll('.pc').forEach(c=>{const show=f==='all'||c.dataset.c===f;c.classList.toggle('hide',!show);
+    c.classList.toggle('feat',show&&f==='all'&&c===grid.firstElementChild);c.classList.toggle('wide',show&&f==='all'&&c===grid.lastElementChild);
+    if(show&&!reduce&&c.animate)c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'})})});
+
+/* ---------- altitude ---------- */
+const alt=$('#alt');
+const peaks=[{n:'My three climbs',m:4500,s:'above 4,500 m',me:1},{n:'Mont Blanc',m:4806,s:'4,806 m'},{n:'Everest',m:8849,s:'8,849 m'}];
+const drawAlt=()=>{const W=alt.clientWidth,H=alt.clientHeight;if(!W)return;const top=30,bot=H-36,sc=v=>bot-(v/9000)*(bot-top);
+  let s=`<line x1="0" x2="${W}" y1="${sc(4500)}" y2="${sc(4500)}" stroke="#e2647f" stroke-dasharray="4 5" opacity=".6"/>`;
+  const cw=W/peaks.length;
+  peaks.forEach((p,i)=>{const cx=cw*i+cw/2,hw=Math.min(cw*.44,96),y=sc(p.m);
+    if(p.me){[-.36,.36,0].forEach((o,k)=>{const x=cx+o*hw,yy=sc(k===2?4700:4560),w=hw*.55;s+=`<path d="M${x-w} ${bot} L${x} ${yy} L${x+w} ${bot}Z" fill="${k===2?'#e2647f':'#9e3a54'}"/>`})}
+    else s+=`<path d="M${cx-hw} ${bot} L${cx} ${y} L${cx+hw} ${bot}Z" fill="${i===2?'#d9d3cc':'#7f7a75'}"/><path d="M${cx} ${y} L${cx-hw*.2} ${y+(bot-y)*.2} L${cx-hw*.04} ${y+(bot-y)*.15} L${cx+hw*.16} ${y+(bot-y)*.16}Z" fill="#fff"/>`;
+    s+=`<text x="${cx}" y="${H-12}" text-anchor="middle" fill="#efe9e2" font-size="13" font-weight="600">${p.n}</text><text x="${cx}" y="${(p.me?sc(4700):y)-10}" text-anchor="middle" fill="#bfb8b1" font-size="12">${p.s}</text>`});
+  s+=`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="#3a3d44"/>`;alt.innerHTML=s};
+const aro=new ResizeObserver(drawAlt);aro.observe(alt);
+
+/* ---------- morse telegraph ---------- */
+const MSG='LETS WORK TOGETHER';
+const MC={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+const codeEl=$('#code'),out=$('#out'),bulb=$('#bulb'),tx=$('#tx');
+const groups=MSG.split(' ').map(w=>[...w].map(c=>MC[c]));
+const full=groups.map(g=>g.join(' ')).join(' / ');
+codeEl.textContent=full;
+let busy=false;
+tx.addEventListener('click',async()=>{
+  if(busy)return;busy=true;tx.textContent='Transmitting…';out.textContent='';
+  let ctx=null;try{ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume()}catch(e){ctx=null}
+  const U=reduce?0:70,wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const beep=async d=>{bulb.classList.add('on');let o=null;
+    if(ctx){try{o=ctx.createOscillator();const g=ctx.createGain();o.frequency.value=640;g.gain.value=.08;o.connect(g).connect(ctx.destination);o.start()}catch(e){o=null}}
+    await wait(d);if(o)o.stop();bulb.classList.remove('on');await wait(U)};
+  const doneParts=[];let typed='';
+  const words=MSG.split(' ');
+  for(let wi=0;wi<words.length;wi++){
+    const wp=[];
+    for(let ci=0;ci<words[wi].length;ci++){
+      const ch=words[wi][ci];
+      for(const s of MC[ch])await beep(s==='.'?U:U*3);
+      wp.push(MC[ch]);typed+=ch;
+      const done=[...doneParts,wp.join(' ')].join(' / ');
+      codeEl.innerHTML=`<i>${esc(done)}</i>${esc(full.slice(done.length))}`;
+      out.textContent=typed.charAt(0)+typed.slice(1).toLowerCase();
+      await wait(U*2);
+    }
+    doneParts.push(wp.join(' '));
+    if(wi<words.length-1){typed+=' ';await wait(U*4)}
+  }
+  out.textContent='Let’s work together.';
+  if(ctx)ctx.close();tx.textContent='Transmit again ▸';busy=false;
+});
+
+/* ---------- copy ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied ✓'}catch(e){b.textContent=b.dataset.copy}
+  setTimeout(()=>b.textContent='Copy',2000)}));
+
+/* ---------- reveals + count-up ---------- */
+const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce)return;const t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.innerHTML=sg(pre)+Math.round(to*e)+sg(suf);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const show=el=>{if(el.classList.contains('in'))return;el.classList.add('in');if(el.id==='cons')el.querySelectorAll('[data-to]').forEach(count)};
+const targets=[...document.querySelectorAll('[data-r]'),$('#lang')];
+if('IntersectionObserver' in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+  targets.forEach(t=>io.observe(t));
+}else targets.forEach(show);
+onScroll();
+}
+</script>
+</body>
+</html>
